@@ -29,10 +29,11 @@ Output is binary PPM (P6) or PNG selected by the output filename extension (`.pp
 ## Status and limitations
 
 - CLI/project scaffold: PARTIAL; hand-written JSON syntax parser and basic KCE scene validation, without full schema diagnostics.
-- CPU ray renderer: PARTIAL; scene-driven perspective camera, primitives, OBJ triangle meshes via median-split BVH, interpolated vertex normals, diffuse colors, hard shadow rays, and streamed PPM output. No image texture sampling, PBR, path tracing, or cancellation.
-- OBJ import/textures: PARTIAL; positions, UV/normal indices, fan triangulation, MTL diffuse color, PPM `map_Kd` and BVH are implemented. PNG/JPEG, PBR, and glTF/GLB: NOT IMPLEMENTED.
+- CPU ray renderer: PARTIAL; scene-driven perspective/orthographic cameras, primitives, OBJ triangle meshes via median-split BVH, interpolated normals, PPM albedo maps with bilinear UV sampling, diffuse lighting, hard shadow rays, streamed PPM/PNG output. No PBR, path tracing, or cancellation.
+- OBJ import/textures: PARTIAL; positions, UV/normal indices, fan triangulation, MTL diffuse color, PPM `map_Kd` and BVH are implemented. PNG/JPEG texture input, PBR, and glTF/GLB: NOT IMPLEMENTED.
 - Camera animation/image sequence: PARTIAL; linearly interpolated camera keyframes and resumable PPM sequence output work. Object animation and easing are not implemented.
-- PNG image output: PARTIAL; valid 8-bit RGB PNG export uses uncompressed DEFLATE, verified at 1080p/4K. JPEG, GUI, terrain generation, FFmpeg/MP4: NOT IMPLEMENTED.
-- 4K: a simple primitive scene was previously verified at 3840×2160 and one sample per pixel; mesh/complex-scene throughput, peak RSS, and higher quality settings remain unbenchmarked.
+- PNG image output: PARTIAL; valid 8-bit RGB PNG export uses uncompressed DEFLATE, verified at 1080p/4K. JPEG, GUI, FFmpeg/MP4: NOT IMPLEMENTED.
+- Terrain generator: PARTIAL; seeded noisy heightfield OBJ+MTL with diffuse tile and camera path. Erosion, water, vegetation, roads, buildings and biome generation are not implemented.
+- 4K: the small textured OBJ sample and PNG/PPM exporters were verified at 3840×2160 and one sample per pixel; complex-scene throughput, higher quality settings and production image quality remain unverified.
 
-See [docs/OBJ_AND_BVH.md](docs/OBJ_AND_BVH.md), [docs/TEXTURES_AND_MATERIALS.md](docs/TEXTURES_AND_MATERIALS.md), [docs/ANIMATION.md](docs/ANIMATION.md), [docs/IMAGE_EXPORT.md](docs/IMAGE_EXPORT.md), [docs/TECHNICAL_DECISIONS.md](docs/TECHNICAL_DECISIONS.md), [docs/PERFORMANCE_AND_LIMITATIONS.md](docs/PERFORMANCE_AND_LIMITATIONS.md), [docs/UNREAL_RESEARCH_NOTES.md](docs/UNREAL_RESEARCH_NOTES.md), and [LICENSES.md](LICENSES.md).
+See [docs/OBJ_AND_BVH.md](docs/OBJ_AND_BVH.md), [docs/TEXTURES_AND_MATERIALS.md](docs/TEXTURES_AND_MATERIALS.md), [docs/ANIMATION.md](docs/ANIMATION.md), [docs/IMAGE_EXPORT.md](docs/IMAGE_EXPORT.md), [docs/TERRAIN_GENERATOR.md](docs/TERRAIN_GENERATOR.md), [docs/TECHNICAL_DECISIONS.md](docs/TECHNICAL_DECISIONS.md), [docs/PERFORMANCE_AND_LIMITATIONS.md](docs/PERFORMANCE_AND_LIMITATIONS.md), [docs/UNREAL_RESEARCH_NOTES.md](docs/UNREAL_RESEARCH_NOTES.md), and [LICENSES.md](LICENSES.md).

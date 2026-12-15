@@ -20,7 +20,7 @@ Single run, imported 9-triangle OBJ sample with bilinear PPM albedo texture (1 s
 
 Times are single-run observations, not reproducible performance guarantees. No image-quality metric or repeated timing distribution was measured. The OBJ PPM process peak RSS was approximately 10.1 MiB at 1080p and 16.2 MiB at 4K, sampled using Python child-process `ru_maxrss` in an earlier run (the latter was cumulative across sequential child runs). Current textured PNG export separately measured 0.521 s at 1080p (6,222,418 bytes) and 2.206 s at 4K (24,887,323 bytes); both PNGs passed full chunk CRC, zlib decompression, dimension, and scanline-length checks. The PNG process peak RSS was about 10.2 MiB as reported by `ru_maxrss` across the sequential runs. These are single-run observations only; no claim is made for high samples, large production assets, or other hardware.
 
-A separate generated 12,000-triangle OBJ parsed and rendered at 64×64 in approximately 0.07 s total wall time. This is only a smoke/stress check, not a large-scene benchmark; peak RSS was not recorded for it.
+A separate generated 12,000-triangle OBJ parsed and rendered at 64×64 in approximately 0.07 s total wall time. A 32×32-grid seeded procedural heightfield (1,922 triangles) generated deterministically, validated, and rendered to 160×120 PNG in approximately 0.025 s on the same host. These are smoke/stress checks, not large-scene benchmarks; peak RSS was not recorded for them.
 
 ## Limits
 
