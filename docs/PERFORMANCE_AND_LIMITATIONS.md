@@ -11,14 +11,14 @@ Single run, built-in two-object sample (1 sample/pixel):
 | 1920×1080 | 0.450 s | P6 PPM, 6,220,817 bytes |
 | 3840×2160 | 1.582 s | P6 PPM, 24,883,217 bytes |
 
-Single run, imported 9-triangle OBJ sample (1 sample/pixel):
+Single run, imported 9-triangle OBJ sample with bilinear PPM albedo texture (1 sample/pixel):
 
 | Resolution | Elapsed | Verified output |
 |---|---:|---:|
-| 1920×1080 | 0.463 s | P6 PPM, 6,220,817 bytes |
-| 3840×2160 | 1.846 s | P6 PPM, 24,883,217 bytes |
+| 1920×1080 | 0.574 s | P6 PPM, 6,220,817 bytes |
+| 3840×2160 | 1.778 s | P6 PPM, 24,883,217 bytes |
 
-Times are single-run observations, not reproducible performance guarantees. No image-quality metric or repeated timing distribution was measured. The OBJ process peak RSS was approximately 10.2 MiB at 1080p and 16.2 MiB at 4K, sampled using Python child-process `ru_maxrss` (the latter is the cumulative maximum across the sequential child runs). No claim is made for high samples, large production assets, or other hardware.
+Times are single-run observations, not reproducible performance guarantees. No image-quality metric or repeated timing distribution was measured. The OBJ process peak RSS was approximately 10.1 MiB at 1080p and 16.2 MiB at 4K, sampled using Python child-process `ru_maxrss` (the latter is the cumulative maximum across the sequential child runs). No claim is made for high samples, large production assets, or other hardware.
 
 A separate generated 12,000-triangle OBJ parsed and rendered at 64×64 in approximately 0.07 s total wall time. This is only a smoke/stress check, not a large-scene benchmark; peak RSS was not recorded for it.
 

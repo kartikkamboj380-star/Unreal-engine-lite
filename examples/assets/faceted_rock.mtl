@@ -1,3 +1,4 @@
 # KCE example material: simple OBJ diffuse color only
 newmtl warm_stone
-Kd 0.58 0.36 0.20
+Kd 1.0 1.0 1.0
+map_Kd faceted_rock.ppm
