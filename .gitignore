@@ -1,0 +1,8 @@
+build/
+cmake-build-*/
+*.ppm
+*.png
+*.exr
+*.mp4
+*.autosave
+.cache/
