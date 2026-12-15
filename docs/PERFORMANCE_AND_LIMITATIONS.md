@@ -1,5 +1,27 @@
 # Performance and limitations
 
-Environment audited: Linux x86-64, Debian 12 GCC 12.2, 2 logical CPUs, about 3.8 GiB RAM available, 20 GiB free on the repository filesystem. `cmake` was not installed; `/dev/dri` was absent, so no graphics device was detected (not a definitive hardware GPU inventory). No 4K benchmark was run. The renderer keeps only the current output stream and per-pixel local state, but writes a full PPM image and does not bound disk usage. It is single-threaded and linearly scans objects for both primary and shadow rays. No measured peak RSS or render time is claimed. Automated smoke coverage targets 32x24 and a custom 24x24 triangle scene. On the available Linux x86-64 environment (GCC 12.2, 2 logical CPUs, ~3.8 GiB RAM), the built-in two-object sample rendered at 1920x1080, 1 sample/pixel in 0.450 s and at 3840x2160, 1 sample/pixel in 1.582 s (single runs, wall time; not a repeatable performance benchmark). Both outputs were verified as P6 PPM with correct dimensions and payload lengths (6,220,817 and 24,883,217 bytes respectively). `/usr/bin/time` was absent, so peak RSS was not measured. These timings do not indicate higher sample counts, complex scenes, or representative machine performance. Streaming output was exercised, but 4K high-quality rendering has not been validated.
+Environment: Linux x86-64, Debian 12, GCC 12.2, 2 logical CPUs, approximately 3.8 GiB RAM available, and 20 GiB free disk. CMake was not installed. `/dev/dri` was absent, which is not a definitive inventory of graphics hardware. All tested renders were CPU-only.
 
-This is an early demonstrator, not a practical editor/rendering suite yet. No dedicated GPU is used or required for the CLI. Higher resolutions are accepted subject to hard limits, but speed, memory, and visual quality at 4K are unverified. Output is image-only PPM; there is no FFmpeg integration.
+## Measured renders
+
+Single run, built-in two-object sample (1 sample/pixel):
+
+| Resolution | Elapsed | Verified output |
+|---|---:|---:|
+| 1920×1080 | 0.450 s | P6 PPM, 6,220,817 bytes |
+| 3840×2160 | 1.582 s | P6 PPM, 24,883,217 bytes |
+
+Single run, imported 9-triangle OBJ sample (1 sample/pixel):
+
+| Resolution | Elapsed | Verified output |
+|---|---:|---:|
+| 1920×1080 | 0.463 s | P6 PPM, 6,220,817 bytes |
+| 3840×2160 | 1.846 s | P6 PPM, 24,883,217 bytes |
+
+Times are single-run observations, not reproducible performance guarantees. No image-quality metric or repeated timing distribution was measured. The OBJ process peak RSS was approximately 10.2 MiB at 1080p and 16.2 MiB at 4K, sampled using Python child-process `ru_maxrss` (the latter is the cumulative maximum across the sequential child runs). No claim is made for high samples, large production assets, or other hardware.
+
+A separate generated 12,000-triangle OBJ parsed and rendered at 64×64 in approximately 0.07 s total wall time. This is only a smoke/stress check, not a large-scene benchmark; peak RSS was not recorded for it.
+
+## Limits
+
+The renderer streams PPM scanlines, but stores imported OBJ vertices/triangles and the BVH in memory. Input limits are five million OBJ positions and one million scene triangles, not recommended 4 GB workloads. There is no chunk loading, LOD, cancellation, low-memory preset, or peak memory display. The renderer is single-threaded and current mesh material support is diffuse MTL `Kd` only. UVs are imported but textures are not sampled. 4K output was verified for the simple and tiny OBJ sample at one sample per pixel; high-quality settings, complex environments, and image quality at 4K remain unverified. There is no PNG or FFmpeg integration.

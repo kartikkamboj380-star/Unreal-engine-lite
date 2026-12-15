@@ -1,0 +1,7 @@
+# OBJ meshes and BVH (experimental)
+
+Scene objects may use `{ "type": "obj", "path": "assets/model.obj" }`; paths resolve relative to the scene file. Import currently supports Wavefront `v`, `vt`, `vn`, `f`, `mtllib`, and `usemtl`. Positive and negative position/UV/normal indices are accepted. Polygons are triangulated as a fan. Missing normals are generated per triangle; authored normals are interpolated per hit for smooth shading. UV indices are parsed and retained per triangle, but are not yet used to sample images. MTL `newmtl`/`Kd` colors are supported; missing MTL files are treated as no material definitions. Other MTL settings (including image maps, roughness and metallic) are ignored.
+
+All loaded and inline triangles share a median-split AABB BVH (leaf size six) for primary and hard-shadow ray queries. Primitives remain in a short separate linear list. The importer refuses more than 5 million source positions or 1 million scene triangles. These ceilings prevent unbounded growth but are not guarantees that such large files fit a 4 GB machine; actual memory use depends on allocator and source attributes. The importer currently builds in RAM (no streaming/chunked assets), has no cancellation, and reports no peak RSS.
+
+A small redistributable original example is in `examples/assets/faceted_rock.obj` with its MTL and scene. Run `kce --validate examples/obj_scene.kce`, then `kce --render examples/obj_scene.kce --output /tmp/rock.ppm --width 640 --height 360`. No third-party mesh or texture is bundled.

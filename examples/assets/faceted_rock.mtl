@@ -1,0 +1,3 @@
+# KCE example material: simple OBJ diffuse color only
+newmtl warm_stone
+Kd 0.58 0.36 0.20

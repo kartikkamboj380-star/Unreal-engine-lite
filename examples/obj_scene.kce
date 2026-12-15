@@ -1,0 +1,11 @@
+{
+  "format": "kce-scene",
+  "version": 1,
+  "name": "Imported Faceted Rock",
+  "camera": { "position": [2.8, 1.8, 4.5], "look_at": [0, 0.25, 0], "fov": 45 },
+  "light": { "direction": [-0.6, 0.8, -0.4] },
+  "objects": [
+    { "type": "obj", "path": "assets/faceted_rock.obj" },
+    { "type": "plane", "position": [0, -0.05, 0], "color": [0.30, 0.34, 0.30] }
+  ]
+}

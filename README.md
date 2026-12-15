@@ -1,6 +1,6 @@
 # Kartik Cinema Engine
 
-An original, experimental CPU-first cinematic tool—not Unreal Engine and not affiliated with Epic Games. It currently provides a native headless CLI, versioned JSON scene files, and a CPU ray-based renderer with camera framing, sphere/plane/triangle geometry, per-object base color, directional diffuse lighting and hard shadows. It has no GPU requirement. **There is no GUI or production-ready 4K/video pipeline yet.** Supported scene inputs are currently limited to those three primitive types; OBJ and glTF/GLB are not yet supported. 4K output is not yet verified and can be very slow on low-end CPUs.
+An original, experimental CPU-first cinematic tool—not Unreal Engine and not affiliated with Epic Games. It provides a native headless CLI, versioned JSON scene files, scene-driven CPU ray rendering, and Wavefront OBJ mesh importing with a BVH. It has no GPU requirement. **There is no GUI or production-ready video pipeline yet.** A prior simple-scene 4K PPM output was verified, but 4K on imported meshes, complex scenes, or higher samples has not been benchmarked.
 
 ## Build (Linux)
 
@@ -23,13 +23,14 @@ If CMake is unavailable, build directly with `c++ -std=c++17 -O2 -Wall -Wextra -
 ./build/kce --render /tmp/demo.kce --output /tmp/demo.ppm --width 640 --height 360 --samples 1
 ```
 
-Output is binary PPM (P6), viewable by common image tools. Existing project files are never overwritten by `--new-project`. The renderer reads camera, directional light, and objects from the project JSON. Supported objects are `sphere`, `plane`, and `triangle`; triangle vertices are world-space positions. Camera fields are `position`, `look_at`, and `fov` (degrees). Object fields include `type`, `color`, and type-specific geometry such as sphere `radius`, plane `normal`/`position`, or triangle `vertices`. Samples are capped at 256 and dimensions at 8192; rendering streams to disk without a full-frame color buffer, though render time scales with pixels, samples, and object count. Existing output files are not overwritten.
+Output is binary PPM (P6), viewable by common image tools. Existing project files are never overwritten by `--new-project`. The renderer reads camera, directional light, and objects from the project JSON. Supported objects are `sphere`, `plane`, `triangle`, and `obj`. OBJ paths are relative to the scene file; importer handles position/UV/normal indices (including negative indices), polygon fan triangulation, computed face normals when normals are absent, `usemtl`, and MTL `Kd` diffuse colors. Triangle meshes are traversed through a median-split BVH. The sample at `examples/obj_scene.kce` uses a small original OBJ+MTL rock mesh. UVs are retained by import but image texture sampling, PBR parameters, and GLB/glTF are not implemented. Camera fields are `position`, `look_at`, and `fov` (degrees). Samples are capped at 256 and dimensions at 8192; rendering streams to disk without a full-frame color buffer. Mesh safety caps are 5 million positions and 1 million triangles. Existing output files are not overwritten.
 
 ## Status and limitations
 
-- CLI/project scaffold: PARTIAL; lightweight signature validation only (not a complete JSON parser/schema).
-- CPU ray renderer: PARTIAL; scene-driven perspective camera, sphere/plane/triangle intersections, per-object color, directional diffuse light, hard shadow rays, streamed PPM output. No BVH, mesh importer, physically based materials, path tracing, or cancellation.
-- Native GUI/editor, animation, terrain, asset import, image-sequence resume, FFmpeg/video: NOT IMPLEMENTED.
-- 4K: dimension limit is not a performance/quality claim; not benchmarked.
+- CLI/project scaffold: PARTIAL; hand-written JSON syntax parser and basic KCE scene validation, without full schema diagnostics.
+- CPU ray renderer: PARTIAL; scene-driven perspective camera, primitives, OBJ triangle meshes via median-split BVH, interpolated vertex normals, diffuse colors, hard shadow rays, and streamed PPM output. No image texture sampling, PBR, path tracing, or cancellation.
+- OBJ import: PARTIAL; positions, UV/normal indices, fan triangulation, MTL diffuse color and BVH are implemented. UV texture sampling, image maps, PBR and glTF/GLB: NOT IMPLEMENTED.
+- Native GUI/editor, animation, terrain, image-sequence resume, FFmpeg/video: NOT IMPLEMENTED.
+- 4K: a simple primitive scene was previously verified at 3840×2160 and one sample per pixel; mesh/complex-scene throughput, peak RSS, and higher quality settings remain unbenchmarked.
 
-See [docs/TECHNICAL_DECISIONS.md](docs/TECHNICAL_DECISIONS.md), [docs/PERFORMANCE_AND_LIMITATIONS.md](docs/PERFORMANCE_AND_LIMITATIONS.md), [docs/UNREAL_RESEARCH_NOTES.md](docs/UNREAL_RESEARCH_NOTES.md), and [LICENSES.md](LICENSES.md).
+See [docs/OBJ_AND_BVH.md](docs/OBJ_AND_BVH.md), [docs/TECHNICAL_DECISIONS.md](docs/TECHNICAL_DECISIONS.md), [docs/PERFORMANCE_AND_LIMITATIONS.md](docs/PERFORMANCE_AND_LIMITATIONS.md), [docs/UNREAL_RESEARCH_NOTES.md](docs/UNREAL_RESEARCH_NOTES.md), and [LICENSES.md](LICENSES.md).
