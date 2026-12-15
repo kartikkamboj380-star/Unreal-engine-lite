@@ -1,6 +1,6 @@
 # Kartik Cinema Engine
 
-An original, experimental CPU-first cinematic tool—not Unreal Engine and not affiliated with Epic Games. It currently provides a small native headless CLI, versioned scene-file starter, and CPU ray-rendered PPM preview. It has no GPU requirement. **There is no GUI, general scene editor, or production-ready 4K/video pipeline yet.** The renderer uses a tiny built-in demonstration scene; project parsing/validation is intentionally minimal. 4K offline rendering is not yet verified and can be very slow on low-end CPUs.
+An original, experimental CPU-first cinematic tool—not Unreal Engine and not affiliated with Epic Games. It currently provides a native headless CLI, versioned JSON scene files, and a CPU ray-based renderer with camera framing, sphere/plane/triangle geometry, per-object base color, directional diffuse lighting and hard shadows. It has no GPU requirement. **There is no GUI or production-ready 4K/video pipeline yet.** Supported scene inputs are currently limited to those three primitive types; OBJ and glTF/GLB are not yet supported. 4K output is not yet verified and can be very slow on low-end CPUs.
 
 ## Build (Linux)
 
@@ -23,12 +23,12 @@ If CMake is unavailable, build directly with `c++ -std=c++17 -O2 -Wall -Wextra -
 ./build/kce --render /tmp/demo.kce --output /tmp/demo.ppm --width 640 --height 360 --samples 1
 ```
 
-Output is binary PPM (P6), viewable by common image tools. Existing project files are never overwritten by `--new-project`. The renderer is a fixed, built-in sphere/ground demo and does not yet interpret object parameters from scene files. Samples are capped at 256 and dimensions at 8192; memory is bounded to a scanline, though render time scales with pixels and samples. Output folders should have sufficient disk space.
+Output is binary PPM (P6), viewable by common image tools. Existing project files are never overwritten by `--new-project`. The renderer reads camera, directional light, and objects from the project JSON. Supported objects are `sphere`, `plane`, and `triangle`; triangle vertices are world-space positions. Camera fields are `position`, `look_at`, and `fov` (degrees). Object fields include `type`, `color`, and type-specific geometry such as sphere `radius`, plane `normal`/`position`, or triangle `vertices`. Samples are capped at 256 and dimensions at 8192; rendering streams to disk without a full-frame color buffer, though render time scales with pixels, samples, and object count. Existing output files are not overwritten.
 
 ## Status and limitations
 
 - CLI/project scaffold: PARTIAL; lightweight signature validation only (not a complete JSON parser/schema).
-- CPU ray renderer: PARTIAL; camera rays, sphere intersections, simple diffuse lighting and sky; no BVH, mesh import, path tracing, shadows, materials system, or cancellation.
+- CPU ray renderer: PARTIAL; scene-driven perspective camera, sphere/plane/triangle intersections, per-object color, directional diffuse light, hard shadow rays, streamed PPM output. No BVH, mesh importer, physically based materials, path tracing, or cancellation.
 - Native GUI/editor, animation, terrain, asset import, image-sequence resume, FFmpeg/video: NOT IMPLEMENTED.
 - 4K: dimension limit is not a performance/quality claim; not benchmarked.
 
